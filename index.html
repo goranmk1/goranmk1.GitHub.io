@@ -1,4 +1,5 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -8,21 +9,35 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#08090c;color:white;font-family:Arial,sans-serif}
-header{padding:24px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
-.logo{font-size:26px;font-weight:900;letter-spacing:3px}
-.logo span{color:#00d9ff}
-nav a{color:white;text-decoration:none;margin-right:18px;font-size:13px}
-.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;padding:8%;background:radial-gradient(ellipse at right,#103849,#08090c 70%)}
-h1{font-size:clamp(30px,5vw,76px);line-height:0.95;margin:20px 0;letter-spacing:-2px}
-h1 span{color:#00d9ff}
-p{color:#b8c2cc;line-height:1.7;font-size:18px}
-.button{display:inline-block;padding:18px 26px;background:#00d9ff;color:#08090c;text-decoration:none;font-weight:bold;margin-top:20px;width:fit-content}
-section{padding:80px 8%}
-h2{font-size:clamp(32px,5vw,65px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:35px}
-.work{background:#111820;padding:35px 25px;min-height:180px}
-.work h3{font-size:24px}
-footer{padding:30px 8%;color:#8899aa}
+header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.logo{font-size:28px;font-weight:900;letter-spacing:3px}
+.logo span,h1 span{color:#00d9ff}
+nav{display:flex;flex-wrap:wrap;gap:22px}
+nav a{color:white;text-decoration:none;font-size:16px;font-weight:bold}
+nav a:hover{color:#00d9ff}
+.hero{min-height:70vh;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:40px;padding:40px 6%;background:radial-gradient(ellipse at right,#103849,#08090c 75%)}
+h1{font-size:clamp(30px,4.5vw,70px);line-height:1.05;margin:18px 0}
+p{color:#b8c2cc;line-height:1.6;font-size:17px}
+.button{display:inline-block;padding:16px 24px;background:#00d9ff;color:#08090c;text-decoration:none;font-weight:bold;margin-top:12px}
+.button:hover{background:white}
+.screen{position:relative;width:100%;aspect-ratio:16/9;background:radial-gradient(ellipse,#163b4d,#08090c 75%);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.screen video{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#08090c}
+.screen video[hidden]{display:none}
+.play{font-size:65px;color:#00d9ff}
+.screen h3{letter-spacing:4px;font-size:20px}
+section{padding:55px 6%}
+h2{font-size:clamp(28px,3.5vw,48px);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px}
+.work{background:linear-gradient(135deg,#14232c,#08090c);padding:30px;min-height:170px;transition:transform .3s}
+.work:hover{transform:translateY(-6px)}
+.work h3{font-size:24px;color:#00d9ff}
+footer{padding:25px 6%;color:#8899aa}
+@media(max-width:800px){
+.hero{grid-template-columns:1fr;gap:25px;padding:35px 6%}
+nav{gap:15px}
+nav a{font-size:14px}
+.logo{font-size:24px}
+}
 </style>
 </head>
 <body>
@@ -36,17 +51,27 @@ footer{padding:30px 8%;color:#8899aa}
 </header>
 <main>
 <div class="hero" id="home">
+<div>
 <p>INDEPENDENT CREATIVE STUDIO</p>
 <h1>WE BRING<br>ADVERTISING<br><span>TO LIFE.</span></h1>
 <p>Creative Advertising. 3D Animation. Visual Effects.</p>
 <a class="button" href="#portfolio">EXPLORE OUR WORK</a>
+</div>
+<div class="screen">
+<div id="placeholder">
+<div class="play">&#9654;</div>
+<h3>STAYAD PRO</h3>
+<p>SHOWREEL COMING SOON</p>
+</div>
+<video id="showreel" muted autoplay loop playsinline controls hidden></video>
+</div>
 </div>
 <section id="portfolio">
 <h2>OUR PORTFOLIO</h2>
 <div class="grid">
 <div class="work"><h3>3D Visual Effects</h3><p>Beyond the screen.</p></div>
 <div class="work"><h3>Commercial Videos</h3><p>Advertising with imagination.</p></div>
-<div class="work"><h3>Music & Events</h3><p>Energy in motion.</p></div>
+<div class="work"><h3>Music &amp; Events</h3><p>Energy in motion.</p></div>
 <div class="work"><h3>Original Animation</h3><p>Characters and creative stories.</p></div>
 <div class="work"><h3>Tourism</h3><p>Experience new destinations.</p></div>
 <div class="work"><h3>Education</h3><p>Making knowledge visual.</p></div>
